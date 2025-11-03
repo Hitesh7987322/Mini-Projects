@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body{
+        font-family: Arial, sans-serif;
+        background: black;
+    
+     }
+    .container{
+        background: white;
+        max-width: 500px;
+        margin: 100px auto;
+        border: 1px solid #ccc;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(255,0,0,0.9);
+        height: 450px;
+        
+    }
+    #heading{
+                
+                box-shadow: 0 0 20px rgba(0,0,100,0.9); ;
+    }
+    #text{
+        margin: 30px;
+        padding: 10px;
+        width: 90%;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        align-items: center;
+    }
+    .button{
+        padding: 10px 20px;
+        background-color: orangered;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        width: 90%;
+        
+    }
+    .button:hover{
+        background: rgba(255,0,0,0.9);
+        box-shadow:  0 0 20px rgba(255,0,0,0.9);
+
+    }
+    #qrcode{
+        margin-top: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+</style>
+<body>
+    <div class="container" style="text-align: center;">
+        <h1 id="heading">QR Code Generator</h1>
+        <input type="text" id="text" placeholder="Enter text to generate QR code">
+        <button class="button">Generate QR Code</button>
+        <img src="" alt="" id="qrcode">
+    </div>
+</body>
+<script>
+    const qrinput = document.getElementById('text');
+    const qrbutton = document.querySelector('.button');
+    const qrimg = document.getElementById('qrcode');
+    qrbutton.addEventListener('click',()=>{
+        const text = qrinput.value;
+        if(!text){
+            alert('Please enter text to generate QR code');
+            return;
+        }
+        const size = '150x150';
+        const data = `https://api.qrserver.com/v1/create-qr-code/?size=${size}&data=${text}`;
+        qrimg.src = data;
+    });
+</script>
+</html>

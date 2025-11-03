@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag Image</title>
+</head>
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+     body{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+     }
+    .container{
+        display: flex;
+        width: 800px;
+    }
+    .empty{
+        margin: 10px;
+        height: 150px;
+        width: 150px;
+        border: 2px solid black;
+    }
+    .img-box{
+        background: blue ;
+        background-size: cover;
+        height: 150px;
+        width: 150px;
+    }
+
+</style>
+<body>
+    <div class="container">
+        <div class="empty"></div>
+        <div class="empty"></div>
+        <div class="empty"></div>
+        <div class="empty"></div>
+    </div>
+    <div class="img-box"></div>
+</body>
+<script>
+    const empties = document.querySelectorAll(".empty")
+    const img = document.querySelector(".img-box");
+    img.addEventListener("dragstart",empties);
+    img.addEventListener("dragend",empties);
+    for(const empty of empties){
+        empty.addEventListener("dragover",dragOver);
+        empty.addEventListener("dragenter",dragEnter);
+        empty.addEventListener("dragleave",dragLeave);
+        empty.addEventListener("drop",dragDrop);
+
+    }
+    function dragOver(e){
+        e.preventDefault();
+    }
+    function dragEnter(e){
+        e.preventDefault();
+        this.className += " hovered";
+    }
+    function dragLeave(){
+        this.className = "empty";
+    }
+    function dragDrop(){
+        this.className = "empty";
+        this.append(img);
+    }
+    function dragStart(){
+        this.className += " hold";
+        setTimeout(() => (this.className = "invisible"),0);
+    }
+    function dragEnd(){
+        this.className = "img-box";
+    }
+    
+
+
+</script>
+</html>

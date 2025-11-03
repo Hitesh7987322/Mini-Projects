@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <title>Document</title>
+
+</head>
+<style>
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+body{
+    background: #282828;
+}
+.container{
+    
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 400px;
+    width: 500px;
+    color: black;
+    border: 1;
+    border-color: black;
+    background: blue;
+    border-radius: 20px;
+    margin: 4% 27%;
+}
+.counter {
+margin: 10px 10px;
+font-weight: 700;
+font-size: large;
+}
+</style>
+<body>
+    <div class="container">
+     <div class="container-counter">
+        <i class="fab fa-twitter fa-5x"></i>
+        <div class="counter" data-target="10000">10000</div>
+        <span>twitter followers</span> 
+    </div>
+     
+     <div class="container-counter">
+        <i class="fab fa-facebook fa-5x"></i>
+        <div class="counter" data-target="6000">6000</div>
+        <span>facebook followers</span>
+     </div>
+     
+     <div class="container-counter">
+        <i class="fab fa-instagram fa-5x"></i>
+        <div class="counter" data-target="2000">2000</div>
+        <span>instagram followers</span> 
+    </div>
+     
+    </div>
+</body>
+<script>
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+        counter.innerText = '0';
+        const updateCounter = () => {
+            const target = +counter.getAttribute('data-target');
+            const c = +counter.innerText;
+            const increment = target / 200;
+            if(c < target){
+                counter.innerText = `${Math.ceil(c + increment)}`;
+                setTimeout(updateCounter, 1);
+            }else{
+                counter.innerText = target;
+            }
+        }
+        updateCounter();
+    });
+</script>
+</html>

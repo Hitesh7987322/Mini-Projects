@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+body{
+    background: #282828;
+}
+.container{
+    margin: 5% auto;
+  width: 400px;
+  height: 300px;
+  border: 1px solid black;
+    border-radius: 20px;
+    background-color: #fff;
+    text-align: center;
+
+    }
+    .code-container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 50px;
+        
+    }
+    .input{
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+        text-align: center;
+        margin: 0 5px;
+        border: 1px solid #000;
+        border-radius: 10px;
+    }
+</style>
+<body>
+    <div class="container">
+        
+            <h1 style="text-align: center;">OTP Generator</h1>
+            <p>put the otp number for your message box</p>
+        <div class="code-container">
+            <input class="input" type="number" placeholder="0" value="0" min="0" max="9" maxlength="1" required >
+            <input class="input" type="number" placeholder="0" value="0" min="0" max="9" maxlength="1" required >
+            <input class="input" type="number" placeholder="0" value="0" min="0" max="9" maxlength="1" required >
+            <input class="input" type="number" placeholder="0" value="0" min="0" max="9" maxlength="1" required >
+            <input class="input" type="number" placeholder="0" value="0" min="0" max="9" maxlength="1" required >
+            <input class="input" type="number" placeholder="0" value="0" min="0" max="9" maxlength="1" required >
+        </div>
+
+    </div>
+</body>
+<script>
+    const inputs = document.querySelectorAll(".input");
+    inputs[0].focus();
+    inputs.forEach((input,index) =>{
+        input.addEventListener("keydown",(e) =>{
+            if(e.key >= 0 && e.key <= 9){
+                inputs[index].value = "";
+                   setTimeout(() => inputs[index +1].focus(),10);
+                 
+            }else if(e.key === "Backspace"){
+                setTimeout(() => inputs[index -1].focus(),10);
+            }
+        })
+    })
+</script>
+</html>

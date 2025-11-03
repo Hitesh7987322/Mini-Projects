@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+   <link rel="stylesheet" href="style.css">
+    
+    <title>Document</title>
+</head>
+<script src="https://kit.fontawesome.com/cd6e648e34.js" crossorigin="anonymous"></script>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1 class="heading">Hello Welcome </h1>
+            <h2 class="sub-heading">How can I help you?</h2>
+        </header>
+        <ul class="suggestions">
+            <li class="suggestions-item">
+             <p class="text">Design a home office setup of remote work under $500.</p>
+             <i class="fa-solid fa-pencil"></i>
+            </li>
+            <li class="suggestions-item">
+                <p class="text">How can I level up my web development expertise in 2025.</p>
+                <i class="fa-solid fa-lightbulb"></i>
+               </li>
+               <li class="suggestions-item">
+                <p class="text">suggest some useful tools for debugging javascript code.</p>
+                <i class="fa-brands fa-internet-explorer"></i>
+               </li>
+               
+            
+        </ul>
+        <div class="chats-container">
+            
+        </div>
+        <div class="prompt-container">
+            <div class="prompt-wrapper">
+                <form action="#" class="prompt-form">
+                    <input type="text" placeholder="Ask a question" class="prompt-input">
+                    <div class="prompt-actions">
+                        <div class="file-upload-wrapper">
+                            <img src="#" alt="" class="file-preview">
+                            <input type="file" accept="image/*, .pdf, .txt ,csv" id="file-input" hidden>
+                            <button id="description"><i class="fa-solid fa-file-lines"></i></button>
+                            <button id="add-file-btn"><i class="fa-solid fa-paperclip"></i></button>
+                            <button id="cancel-file-btn"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                         <button id="stop-response-btn"><i class="fa-solid fa-circle-stop"></i></button>
+                        <button id="send-prompt-btn"><i class="fa-solid fa-arrow-up"></i></button>
+                    </div>
+                </form>
+                <button class="theme-toggle-btn"><i class="fa-regular fa-sun"></i></button>
+                <button class="delete-chat-btn"><i class="fa-solid fa-trash-can"></i></button>
+                
+            </div>
+        </div>
+    </div>
+</body>
+<script src="script.js"></script>
+</html>

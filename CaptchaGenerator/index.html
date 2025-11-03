@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captcha Generator</title>
+</head>
+<style>
+    body{
+    margin: 0;
+    padding: 0;
+     background: linear-gradient(to right , #1dfd42,#8f6fff);;
+    box-sizing: border-box;
+              }
+    .container{
+    width: 30%;
+    height: 250px;
+    justify-items: center;
+    align-items: center;
+    background-color: #fff;
+    margin: 5% 35%;
+    border: 5px solid #000;
+    border-radius: 10px;
+    box-shadow:  0 0 10px #000;
+    }   
+    .heading{
+    text-align: center;
+    width: 100%;
+    background-color: blueviolet;
+    color: #fff;
+    font-size: 20px;
+    border-radius: 0 0 10px 10px;
+    height: 80px;
+    line-height: 80px;
+    margin-top: -27px;
+    }  
+    .captcha {
+    text-align: center;
+    font-size:30px;
+    font-weight: bold;
+    margin-top: 20px;
+    }
+    .input{
+    text-align: center;
+    margin-top: 20px;
+    box-shadow: 0 0 10px #000;
+    }
+    .btn{
+    text-align: center;
+    margin-top: 20px;
+    }
+    .submit{
+    padding: 10px 20px;
+    background-color: blueviolet;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+
+    }
+    .refresh{
+    padding: 10px 20px;
+    background-color: blueviolet;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+    }
+    .submit:hover{
+    background: red;
+    box-shadow: 0 0 10px blue;
+    }
+    .refresh:hover{
+    background: red;
+    box-shadow: 0 0 10px blue;
+    }
+              </style>
+<body>
+    <div class="container">
+        <div class="heading">
+            <h1>Captcha Generator</h1>
+        </div>
+        <div class="captcha">
+            3e4fe5
+        </div>
+        <div class="input">
+            <input type="text" placeholder="Enter Captcha">
+        </div>
+        <div class="btn">
+            <button class="submit">Submit</button>
+            <button class="refresh">Refresh</button>
+        </div>
+    </div>
+</body>
+<script>
+    const captcha = document.querySelector('.captcha');
+    const input = document.querySelector('input');
+    const submit = document.querySelector('.submit');
+    const refresh = document.querySelector('.refresh');
+    chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890';
+    submit.addEventListener('click', () => {
+        const inpval = input.value;
+        const capval = captcha.textContent;
+        if(inpval === capval){
+            alert('Captcha Matched');
+        }else{
+            alert('Captcha Not Matched');
+        }
+    });
+    function generateCaptcha(){
+        let c_gen = '';
+        for(let i = 0; i < 6; i++){
+            c_gen += chars[Math.floor(Math.random() * chars.length)];
+        }
+    
+
+        return c_gen;
+        }
+        
+        refresh.addEventListener('click', () => {
+            captcha.textContent = generateCaptcha();
+        });
+
+    
+    </script>
+</html>
